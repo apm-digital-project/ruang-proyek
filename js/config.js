@@ -1,0 +1,1 @@
+window.RP = { GAS_URL: 'https://script.google.com/macros/s/AKfycbwZGWDoJUXjmwQY9XRZdio1qPng-j_QonZXnc5wnIrzp8woMR_QC3uiiBUqTpgGGqeDBA/exec' };
