@@ -4,7 +4,7 @@
   "description": "Proyek, tagihan, rilis, dan klien dalam satu aplikasi.",
   "lang": "id",
   "id": "./",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#010821",
@@ -15,7 +15,7 @@
     { "src": "./img/ikon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Papan proyek", "url": "./index.html#/papan", "icons": [{ "src": "./img/ikon-192.png", "sizes": "192x192" }] },
-    { "name": "Tagihan", "url": "./index.html#/tagihan", "icons": [{ "src": "./img/ikon-192.png", "sizes": "192x192" }] }
+    { "name": "Papan proyek", "url": "./#/papan", "icons": [{ "src": "./img/ikon-192.png", "sizes": "192x192" }] },
+    { "name": "Tagihan", "url": "./#/tagihan", "icons": [{ "src": "./img/ikon-192.png", "sizes": "192x192" }] }
   ]
 }

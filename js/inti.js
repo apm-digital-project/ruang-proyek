@@ -1,6 +1,6 @@
 /* inti.js — data di browser, sambungan ke server, dan aturan yang dipakai semua halaman.
  * Pindah menu tidak pernah menunggu server: semua halaman digambar dari data yang sudah ada di sini. */
-const VERSI = '1.0.0';
+const VERSI = '1.0.1';
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const jeda = ms => new Promise(r => setTimeout(r, ms)), acakId = () => 'x' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
