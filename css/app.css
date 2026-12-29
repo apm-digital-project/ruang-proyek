@@ -116,3 +116,7 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--card)}dialog::backdr
 #panel>.ph{padding:14px 16px 12px}#panel>.isi{padding:16px 16px 40px}.tabs{padding:0 8px}.dlg .in{padding:18px}.inv{padding:18px}.kt{padding:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media print{#top,#side,#bot,.head .row,#roti{display:none!important}}
+
+/* contoh aplikasi di menu Halaman jualan */
+.ctj{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}.ctj article{display:grid;gap:10px;align-content:start;padding:12px}.ctj h3{font-size:16px}.ctj .ib:disabled{opacity:.3}.pgk{border-radius:11px;overflow:hidden;aspect-ratio:100/62;background:#24264a}
+.ktc{display:flex;flex-wrap:wrap;gap:8px}.ktc button{min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}.ktc span{color:var(--mut);font-weight:500;margin-inline-start:3px}.ktc button[aria-pressed=true]{background:var(--acs);border-color:var(--ac);color:var(--ac)}.ktc button[aria-pressed=true] span{color:inherit}fieldset.in2{margin:0}fieldset legend{font-weight:600;font-size:14px;padding:0 6px}
