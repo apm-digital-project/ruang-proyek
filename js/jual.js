@@ -6,10 +6,10 @@
   function api(aksi, isi) { if (window.RP_KIRIM) return Promise.resolve(window.RP_KIRIM({ action: aksi, payload: isi })); var u = window.RP && window.RP.GAS_URL; if (!/^https?:/.test(u || '')) return Promise.reject(new Error('Alamat server belum diisi.')); return fetch(u, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: aksi, payload: isi || {} }) }).then(function (r) { return r.json(); }); }
   function terang(c) { var v = [1, 3, 5].map(function (i) { var x = parseInt(c.slice(i, i + 2), 16) / 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2] > .36; }
   function gambar(i, x) {
-    x = x || {}; var w = /^#[0-9a-f]{6}$/i.test(i.warna) ? i.warna : '#010821', t = terang(w), r = document.documentElement.style; r.setProperty('--w', w); r.setProperty('--t', t ? '#0f1a44' : '#fff'); (t ? ['#a8854a', '#7d6236', '#121b2d'] : ['#c9a86a', '#9a7c45', '#f2ede1']).forEach(function (c, n) { $('#l' + (n + 1)).setAttribute('fill', c); });
+    x = x || {}; var w = /^#[0-9a-f]{6}$/i.test(i.warna) ? i.warna : '#010821', t = terang(w), r = document.documentElement.style; r.setProperty('--w', w); r.setProperty('--t', t ? '#0f1a44' : '#fff'); if (window.RPC) RPC.studio(w).forEach(function (c, n) { r.setProperty('--s' + n, c); }); (t ? ['#a8854a', '#7d6236', '#121b2d'] : ['#c9a86a', '#9a7c45', '#f2ede1']).forEach(function (c, n) { $('#l' + (n + 1)).setAttribute('fill', c); });
     $('#judul').textContent = i.judul; $('#kalimat').textContent = i.kalimat; $('#tombol').textContent = i.tombol; if (x.usaha) { $('#usaha').textContent = x.usaha; $('#kaki').textContent = x.usaha + ', ' + (x.moto || ''); } if (x.moto) $('#moto').textContent = x.moto;
     $('#paket').innerHTML = (i.paket || []).map(function (p, n) { return '<article' + (p[3] ? ' class="top"' : '') + '><h3>' + esc(p[0]) + (p[3] ? '<em>Paling diminati</em>' : '') + '</h3><b>' + esc(p[1]) + '</b><p>' + esc(p[2]) + '</p><button data-p="' + n + '">Pilih paket ini</button></article>'; }).join('');
-    contoh(i.contoh);
+    pamer(i.contoh); contoh(i.contoh);
     var s = $('#pilih'), lama = s.value; s.innerHTML = '<option>Belum tahu</option>' + (i.paket || []).map(function (p) { return '<option>' + esc(p[0]) + '</option>'; }).join(''); if (lama) s.value = lama;
     var n = String(i.wa || x.wa || '').replace(/\D/g, '').replace(/^0/, '62'); if (n) { $('#wa').hidden = false; $('#wa').href = 'https://wa.me/' + n + '?text=' + encodeURIComponent('Halo, saya ingin konsultasi pembuatan aplikasi.'); }
   }
@@ -19,6 +19,18 @@
   function kartu() { return [].slice.call(rel.children); }
   function pusat(k) { return k.offsetLeft - rel.offsetLeft + k.offsetWidth / 2 - rel.clientWidth / 2; }
   function apl(n) { return C.K[n].a[C.pilih[n]]; }
+  /* panggung di bagian atas: layar asli Ruang Proyek dulu, lalu beberapa contoh aplikasi bergantian */
+  var PM = { a: [], n: -1, tampak: true };
+  function pamer(semua) {
+    if (!window.RPC) return; var G = RPC.isi(semua), pil = ['kasir', 'dash', 'salon'].map(function (g) { return G.filter(function (x) { return x.g === g; })[0]; }).filter(Boolean), a = (pil.length ? pil : (G.length ? G : RPC.bawaan).slice(0, 3)).map(function (x) { return { x: { g: x.g }, k: 'Contoh tampilan: ' + x.n }; });
+    if (!window.RP_KIRIM) a.unshift({ x: { g: 'dash' }, k: 'Ruang Proyek, aplikasi buatan kami. Data contoh.', f: { l: './img/pamer-l.webp', b: './img/pamer-b.webp', f: './img/pamer-f.webp' } }); PM.a = a; if (PM.n < 0) gantiP(0);
+  }
+  function gantiP(n) {
+    PM.n = n; var i = PM.a[n], w = $('#pamer'), lama = w.lastElementChild, b = document.createElement('div'); b.innerHTML = RPC.pentas(i.x, '#010821', i.f, 0, 1); if (lama) b.className = 'msk'; w.appendChild(b); $('#ktp').textContent = i.k; void b.offsetWidth; b.className = ''; RPC.hidup(b.firstChild, PM.tampak);
+    if (lama) { lama.className = 'klr'; setTimeout(function () { RPC.hidup(lama.firstChild, false); lama.remove(); }, 800); }
+  }
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { PM.tampak = e[0].isIntersecting; var k = $('#pamer').lastElementChild; if (k) RPC.hidup(k.firstChild, PM.tampak); }, { threshold: .15 }).observe($('#pamer'));
+  setInterval(function () { if (PM.a.length > 1 && PM.tampak && !document.hidden && !tenang.matches) gantiP((PM.n + 1) % PM.a.length); }, 6500);
   function nyala() { if (window.RPC) kartu().forEach(function (k, n) { RPC.hidup(k.querySelector('rp-pentas'), !!C.tampak && n === C.kini); }); }
   /* hanya kategori yang tampil dan tetangganya yang digambar, supaya HP tetap ringan */
   function gambarP(n, paksa) {
