@@ -156,7 +156,7 @@ ekstensi|Ekstensi browser|a|#a34e06|Alat bantu langsung di browser|Tombol dan pa
   var tenang = window.matchMedia ? matchMedia('(prefers-reduced-motion:reduce)') : { matches: false };
   function hitungNaik(el) {
     var t = el.getAttribute('data-t') || el.textContent, m = t.match(/\d[\d.]*(,\d+)?/); if (!m) return; el.setAttribute('data-t', t); var n = parseFloat(m[0].replace(/\./g, '').replace(',', '.')), d = m[1] ? m[1].length - 1 : 0, mulai = 0;
-    (function f(w) { if (!el.isConnected || !el.getAttribute('data-t')) return; mulai = mulai || w; var p = Math.min(1, (w - mulai) / 1300), v = n * (1 - Math.pow(1 - p, 3)); if (p >= 1) { el.textContent = t; el.removeAttribute('data-t'); return; } el.textContent = t.replace(m[0], v.toFixed(d).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, /\d\.\d{3}/.test(m[0]) ? '.' : '')); requestAnimationFrame(f); })(performance.now());
+    (function f(w) { if (!el.isConnected || !el.getAttribute('data-t')) return; if (w) mulai = mulai || w; var p = Math.max(0, Math.min(1, (w - mulai) / 1300)), v = n * (1 - Math.pow(1 - p, 3)); if (p >= 1) { el.textContent = t; el.removeAttribute('data-t'); return; } el.textContent = t.replace(m[0], v.toFixed(d).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, /\d\.\d{3}/.test(m[0]) ? '.' : '')); requestAnimationFrame(f); })(0);
   }
   function hidup(h, on) {
     var r = h && h.shadowRoot, p = r && r.querySelector('.pts'); if (!p || !!h._h === !!on || (on && tenang.matches)) return; h._h = on ? 1 : 0; p.classList.toggle('hidup', !!on); clearInterval(h._t);

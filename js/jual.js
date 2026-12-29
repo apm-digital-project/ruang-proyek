@@ -69,7 +69,10 @@
   })();
   function catat(tombol) { if (tim) return; try { var k = 'rpj_' + dari + (tombol ? '_t' : ''), h = new Date().toISOString().slice(0, 10); if (localStorage.getItem(k) === h) return; localStorage.setItem(k, h); } catch (e) { } api('publik.kunjungan', { dari: dari, tombol: !!tombol }).catch(function () { }); }
   var awal = {}; try { awal = JSON.parse($('#isi').textContent); } catch (e) { } try { if (!awal.judul) awal = (JSON.parse(localStorage.getItem('rpj_isi')) || {}); } catch (e) { }
-  gambar(Object.assign({}, BAWAAN, awal.isi || awal), awal); api('publik.jualan').then(function (r) { if (r.ok) { gambar(Object.assign({}, BAWAAN, r.data.isi), r.data); try { localStorage.setItem('rpj_isi', JSON.stringify(r.data)); } catch (e) { } } }).catch(function () { });
+  /* kunjungan pertama: harga ditahan sampai server menjawab, supaya pengunjung tidak sempat melihat harga bawaan yang lama */
+  var baru = !(awal.isi || awal).judul, buka = function () { $('#paket').classList.remove('tunggu'); }, gagalMuat = function () { if (baru && $('#paket').classList.contains('tunggu')) { [].forEach.call(document.querySelectorAll('#paket b'), function (b) { b.textContent = 'Tanya harganya'; }); buka(); } };
+  gambar(Object.assign({}, BAWAAN, awal.isi || awal), awal); if (baru) { $('#paket').classList.add('tunggu'); setTimeout(gagalMuat, 9000); }
+  api('publik.jualan').then(function (r) { if (!r.ok) gagalMuat(); if (r.ok) { buka(); gambar(Object.assign({}, BAWAAN, r.data.isi), r.data); try { localStorage.setItem('rpj_isi', JSON.stringify(r.data)); } catch (e) { } } }).catch(gagalMuat);
   setTimeout(function () { catat(false); }, 1500);
   document.addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (b) { $('#pilih').selectedIndex = +b.dataset.p + 1; $('#konsultasi').scrollIntoView(); } var c = e.target.closest('[data-c]'); if (c) { var t = $('#f').kebutuhan, aw = 'Saya tertarik aplikasi seperti '; if (!t.value.trim() || t.value.indexOf(aw) === 0) t.value = aw + c.dataset.c + '. '; $('#konsultasi').scrollIntoView(); } if (b || c || e.target.closest('#tombol,#wa')) catat(true); });
   $('#f').addEventListener('submit', function (e) {

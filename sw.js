@@ -1,8 +1,8 @@
 /* Service worker: berkas tampilan disimpan supaya aplikasi terbuka seketika dan tetap bisa dibaca tanpa internet.
  * Permintaan ke Google Apps Script TIDAK pernah disimpan. Naikkan VERSI setiap kali berkas tampilan diganti.
  * Halaman utama disimpan sebagai './' (bukan index.html), karena Cloudflare Pages mengalihkan alamat berakhiran .html. */
-const VERSI = 'rp-1.3.0';
-const BERKAS = ['./', './css/app.css?v=1.3.0', './font/inter.woff2', './vendor/jspdf.min.js', './manifest.json', './img/ikon-192.png', './img/ikon-512.png', ...['config', 'gambar', 'ikon', 'inti', 'grafik', 'alat', 'ui', 'contoh', 'hal-kerja', 'hal-uang', 'hal-jual', 'hal-atur', 'portal', 'mulai'].map(n => `./js/${n}.js?v=1.3.0`)];
+const VERSI = 'rp-1.3.1';
+const BERKAS = ['./', './css/app.css?v=1.3.1', './font/inter.woff2', './vendor/jspdf.min.js', './manifest.json', './img/ikon-192.png', './img/ikon-512.png', ...['config', 'gambar', 'ikon', 'inti', 'grafik', 'alat', 'ui', 'contoh', 'hal-kerja', 'hal-uang', 'hal-jual', 'hal-atur', 'portal', 'mulai'].map(n => `./js/${n}.js?v=1.3.1`)];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSI).then(c => c.addAll(BERKAS.map(u => new Request(u, { cache: 'reload' }))))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('rp-') && x !== VERSI).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
